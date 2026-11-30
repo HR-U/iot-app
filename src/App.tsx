@@ -11,6 +11,7 @@ import { useState, useEffect } from 'react'
 import './App.css'
 
 const supabaseUrl = 'https://yayoguficzkfrzwrmnaw.supabase.co/rest/v1/sensor_data'
+const ledUrl = 'https://yayoguficzkfrzwrmnaw.supabase.co/rest/v1/led_control'
 const supabaseKey = 'sb_publishable_EIn0j2Ocar4enCGK8LK1cA_XwZdyfNS'
 
 type SensorData = {
@@ -23,6 +24,18 @@ function App() {
   const [data, setData] = useState<SensorData[]>([])
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState('')
+  
+  async function setLED(state: boolean) {
+  await fetch(ledUrl + '?id=eq.1', {
+    method: 'PATCH',
+    headers: {
+      apikey: supabaseKey,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({ led: state })
+    })
+  }
+
 
   async function getData() {
     setLoading(true)
@@ -72,6 +85,16 @@ function App() {
           LIVE MONITORING
         </div>
       </header>
+
+    <h2>LED制御</h2>
+
+        <button onClick={() => setLED(true)}>
+          LED ON
+        </button>
+
+        <button onClick={() => setLED(false)}>
+          LED OFF
+    </button>
 
       <section className="intro">
         <div>
@@ -132,6 +155,7 @@ function App() {
           </button>
         </article>
       </section>
+
 
       {error && <div className="error-message" role="alert">{error}</div>}
 
