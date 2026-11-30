@@ -10,9 +10,9 @@ import {
 import { useState, useEffect } from 'react'
 import './App.css'
 
-const supabaseUrl = 'https://yayoguficzkfrzwrmnaw.supabase.co/rest/v1/sensor_data'
-const ledUrl = 'https://yayoguficzkfrzwrmnaw.supabase.co/rest/v1/led_control'
-const supabaseKey = 'sb_publishable_EIn0j2Ocar4enCGK8LK1cA_XwZdyfNS'
+const supabaseUrl = 'https://xxxxx.supabase.co/rest/v1/sensor_data'
+const ledUrl = 'https://xxxxx.supabase.co/rest/v1/led_control'
+const supabaseKey = 'xxxxxxxxx'
 
 type SensorData = {
   id: number
